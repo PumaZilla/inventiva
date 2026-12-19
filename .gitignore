@@ -1,9 +1,11 @@
-.DS_Store
-preview-*.png
-*.tar.gz
+# Salidas locales
+/_site/
+/preview-*.png
 *.zip
-_site/
+*.tar.gz
 
-# Buildless HTML application: dist contains the editable source.
-!dist/
-!dist/**
+# Entorno de desarrollo
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/

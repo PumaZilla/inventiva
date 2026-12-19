@@ -1,41 +1,51 @@
-"""Package both standalone chapters for GitHub Pages."""
+"""Empaqueta el juego estático y valida las rutas que se servirán en Pages."""
 from pathlib import Path
 import re
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "_site"
+CHAPTERS = ("capitulo1", "capitulo2")
+# Rutas locales literales en HTML, CSS y plantillas de los capítulos.
+RESOURCE = re.compile(r"""['"`(]((?:\.\./compartido/|assets/|vendor/)?[\w.-]+\.(?:js|css|webp|svg|woff2|png))['"`)?]""")
 
-if not (ROOT / "dist" / "index.html").is_file():
-    raise SystemExit("Falta dist/index.html")
 
-OUTPUT.mkdir(exist_ok=True)
-chapter = OUTPUT / "capitulo1"
-if chapter.exists():
-    shutil.rmtree(chapter)
-chapter.mkdir()
-sources = [p for p in (ROOT / "dist").iterdir() if p.is_file()]
-text = "\n".join(p.read_text() for p in sources if p.suffix in {".js", ".css", ".html"})
-# Includes filenames in JS template expressions as well as ordinary asset URLs.
-referenced = set(re.findall(r"[A-Za-z0-9_-]+\.(?:png|svg|webp|jpg|jpeg|woff2?)", text))
-for source in sources:
-    shutil.copy2(source, chapter / source.name)
-(chapter / "assets").mkdir()
-for asset in (ROOT / "dist" / "assets").iterdir():
-    if asset.is_file() and asset.name in referenced:
-        shutil.copy2(asset, chapter / "assets" / asset.name)
-shutil.copy2(ROOT / "index.html", OUTPUT / "index.html")
-(OUTPUT / ".nojekyll").touch()
+def validate():
+    referenced = set()
+    for chapter in CHAPTERS:
+        folder = ROOT / chapter
+        if not (folder / "index.html").is_file():
+            raise SystemExit(f"Falta {chapter}/index.html")
+        for source in folder.iterdir():
+            if source.suffix not in {".js", ".css", ".html"}:
+                continue
+            for name in RESOURCE.findall(source.read_text(encoding="utf-8")):
+                path = (folder / name).resolve()
+                if not path.is_file() or not path.stat().st_size:
+                    raise SystemExit(f"{chapter}/{source.name} necesita {name}")
+                referenced.add(path)
+    return referenced
 
-lonja = OUTPUT / "capitulo2"
-if lonja.exists():
-    shutil.rmtree(lonja)
-shutil.copytree(ROOT / "capitulo2", lonja, ignore=shutil.ignore_patterns(".DS_Store"))
-# Keep the second chapter portable so it can also be opened offline in class.
-(lonja / "assets").mkdir()
-for page in [lonja / "index.html", lonja / "lonja.css"]:
-    source = page.read_text()
-    for asset in re.findall(r"\.\./dist/assets/([\w.-]+)", source):
-        shutil.copy2(ROOT / "dist" / "assets" / asset, lonja / "assets" / asset)
-    page.write_text(source.replace("../dist/assets/", "assets/"))
-print(f"GitHub Pages: {OUTPUT} (/capitulo1/ y /capitulo2/)")
+
+def build():
+    files = validate()
+    files.add(ROOT / "index.html")
+    for chapter in CHAPTERS:
+        folder = ROOT / chapter
+        files.add(folder / "index.html")
+        files.update((folder / "vendor").glob("*LICENSE.txt"))
+
+    if OUTPUT.exists():
+        shutil.rmtree(OUTPUT)
+    OUTPUT.mkdir()
+    (OUTPUT / ".nojekyll").touch()
+    for source in files:
+        dest = OUTPUT / source.relative_to(ROOT)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, dest)
+    size = sum(path.stat().st_size for path in files)
+    print(f"GitHub Pages · {len(files)} archivos · {size / 1e6:.2f} MB · {OUTPUT}")
+
+
+if __name__ == "__main__":
+    build()

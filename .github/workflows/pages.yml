@@ -23,9 +23,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+      - name: Check both chapters
+        run: |
+          for file in capitulo*/*.js; do node --check "$file"; done
+          node tests/md5.test.cjs
+          node tests/lonja.test.cjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Package chapter and root redirect
+      - name: Package chapters and validate assets
         run: python3 scripts/build_pages.py
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
