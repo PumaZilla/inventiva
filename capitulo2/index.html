@@ -6,13 +6,37 @@
     <title>El misterio del puerto · Investigadores Inventiva</title>
     <link rel="icon" href="../compartido/emblem.svg" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../compartido/precarga.css" />
+    <link rel="preload" as="image" href="../compartido/relojeria-interior.webp" />
+    <link rel="preload" as="image" href="../compartido/lola-gestos.webp" />
+    <link rel="preload" as="image" href="../compartido/clotilde-gestos.webp" />
+    <script defer src="../compartido/precarga.js"></script>
     <script defer src="vendor/sql-wasm-inline.js"></script>
     <script defer src="registro.js"></script>
     <script defer src="historia.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body class="story-mode">
-    <div id="story" data-place="taller" aria-label="El misterio del puerto">
+    <section id="chapter-loader" aria-label="Carga del capítulo" aria-busy="true">
+      <div class="loader-card">
+        <svg class="loader-mark" viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="67" cy="63" r="39" />
+          <circle cx="67" cy="63" r="31" />
+          <path d="M46 57a22 22 0 0 1 21-16M93 92l12 12m-7 5 10-10 32 32a7 7 0 0 1-10 10Z" />
+          <path d="m18 118 4-3m10 14 5-2m13 11 5-1" stroke-dasharray="1 1" />
+        </svg>
+        <p id="loader-status" role="status">Siguiendo el rastro de César…</p>
+        <progress
+          id="loader-progress"
+          max="100"
+          value="0"
+          aria-label="Imágenes cargadas"
+        ></progress>
+        <button id="loader-retry" type="button" hidden>Reintentar</button>
+        <noscript>Activa JavaScript para empezar a leer.</noscript>
+      </div>
+    </section>
+    <div id="story" hidden data-place="taller" aria-label="El misterio del puerto">
       <div class="setting">
         <div class="story-tools">
           <button id="previous" title="Anterior" aria-label="Anterior">
@@ -32,7 +56,7 @@
       </div>
       <div id="discovery" hidden>
         <div class="prize">
-          <img src="assets/libro.webp" alt="Libro misterioso de tapas verdes con un ancla dorada" />
+          <img loading="lazy" src="assets/libro.webp" alt="Libro misterioso de tapas verdes con un ancla dorada" />
         </div>
       </div>
       <div class="speech">

@@ -11,6 +11,8 @@ Una aventura gráfica en Vigo para enseñar informática en la ESO. Lola Bitáco
 
 Cada alumno abre el enlace del capítulo en una pestaña nueva. No se necesitan cuentas. El capítulo 1 recuerda el avance en el navegador. El capítulo 2 mantiene la partida por pestaña y ejecuta SQL en una base de datos local de solo lectura. En un equipo compartido, evita duplicar la pestaña de otro alumno porque el navegador puede copiar su progreso inicial.
 
+Al abrir un capítulo, la lupa muestra el progreso de carga de sus ilustraciones. Si la conexión se interrumpe, **Reintentar** descarga solo las imágenes pendientes. En el capítulo 1, la precarga elige las portadas según la orientación de la pantalla.
+
 ## Desarrollo local
 
 Desde la raíz del repositorio, con Python 3 instalado, ejecuta
@@ -36,6 +38,7 @@ Con Node.js y Python 3, ejecuta desde la raíz
 ```sh
 node tests/md5.test.cjs
 node tests/lonja.test.cjs
+node tests/precarga.test.cjs
 python3 scripts/build_pages.py
 ```
 

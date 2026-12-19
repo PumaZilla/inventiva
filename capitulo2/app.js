@@ -247,14 +247,41 @@ $('#again').onclick = () => {
   estado = partidaNueva();
   narrar(0, 0);
 };
-if (estado.escena !== null) narrar(estado.escena, estado.frase);
-initSqlJs()
-  .then((SQL) => {
+
+// Incluye los fondos definidos en CSS y los objetos que aparecen sobre el escenario.
+const imagenes = [
+  '../compartido/relojeria-interior.webp',
+  '../compartido/lola-gestos.webp',
+  '../compartido/clotilde-gestos.webp',
+  '../compartido/vigo-casco-vello.webp',
+  '../compartido/criptobal-gestos.webp',
+  'assets/sireno.webp',
+  'assets/microfono.webp',
+  'assets/abierto.webp',
+  'assets/libro.webp',
+  'assets/escamas.webp',
+  'assets/lonja.webp',
+  'assets/lonja-libro.webp',
+  'assets/muelle.webp',
+];
+
+async function iniciar() {
+  const carga = precargarImagenes(imagenes);
+  try {
+    const SQL = await initSqlJs();
     registros = abrirRegistros(SQL);
     tabla = consultar(registros[0], todo);
-    if (estado.escena === null) render();
-  })
-  .catch(() => {
-    $('#feedback').textContent = 'Error al abrir el registro';
-    $('#feedback').hidden = false;
-  });
+  } catch {
+    await carga;
+    $('#loader-status').textContent = 'No se ha podido abrir el registro de la lonja.';
+    $('#loader-retry').hidden = false;
+    $('#loader-retry').onclick = () => location.reload();
+    return;
+  }
+  await carga;
+  $('#story').hidden = false;
+  if (estado.escena === null) render();
+  else narrar(estado.escena, estado.frase);
+  $('#chapter-loader').hidden = true;
+}
+iniciar();

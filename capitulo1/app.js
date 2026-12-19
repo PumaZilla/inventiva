@@ -665,76 +665,11 @@ const chapterImages = [
   'assets/caja-cesar.webp',
   'assets/nota-doblada.webp',
 ];
-const loadedImages = new Set();
-function preloadImage(filename) {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    let settled = false;
-    const finish = (error) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timeout);
-      image.onload = null;
-      image.onerror = null;
-      if (error) reject(error);
-      else {
-        loadedImages.add(filename);
-        resolve();
-      }
-    };
-    const timeout = setTimeout(() => finish(new Error('Tiempo de carga agotado')), 45000);
-    image.onload = async () => {
-      try {
-        await image.decode();
-        finish();
-      } catch (error) {
-        finish(error);
-      }
-    };
-    image.onerror = () => finish(new Error('No se pudo cargar la imagen'));
-    image.src = filename;
-  });
-}
-async function prepareChapter() {
-  const loader = $('#chapter-loader'),
-    retry = $('#loader-retry');
-  loader.setAttribute('aria-busy', 'true');
-  retry.hidden = true;
-  $('#loader-status').textContent = 'Siguiendo el rastro de César…';
-  const updateProgress = () => {
-    const percent = Math.round((loadedImages.size / chapterImages.length) * 100);
-    $('#loader-progress').value = percent;
-  };
-  updateProgress();
-  const pending = chapterImages.filter((filename) => !loadedImages.has(filename));
-  // Limit simultaneous downloads on slower classroom connections.
-  await Promise.all(
-    Array.from({ length: 4 }, async () => {
-      while (pending.length) {
-        const filename = pending.shift();
-        try {
-          await preloadImage(filename);
-        } catch {
-          /* Offer a retry after this batch. */
-        }
-        updateProgress();
-      }
-    }),
-  );
-  loader.setAttribute('aria-busy', 'false');
-  if (loadedImages.size !== chapterImages.length) {
-    $('#loader-status').textContent =
-      'No se han podido cargar todas las imágenes. Comprueba tu conexión y vuelve a intentarlo.';
-    retry.hidden = false;
-    retry.focus();
-    return;
-  }
+precargarImagenes(chapterImages).then(() => {
   restoreCheckpointHistory();
   render();
   save();
   showBook('cover');
-  loader.hidden = true;
+  $('#chapter-loader').hidden = true;
   $('#book-next').focus({ preventScroll: true });
-}
-$('#loader-retry').addEventListener('click', prepareChapter);
-prepareChapter();
+});

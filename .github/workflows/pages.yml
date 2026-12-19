@@ -25,9 +25,10 @@ jobs:
         uses: actions/checkout@v6
       - name: Check both chapters
         run: |
-          for file in capitulo*/*.js; do node --check "$file"; done
+          for file in capitulo*/*.js compartido/*.js; do node --check "$file"; done
           node tests/md5.test.cjs
           node tests/lonja.test.cjs
+          node tests/precarga.test.cjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Package chapters and validate assets
