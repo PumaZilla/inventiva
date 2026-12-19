@@ -1,4 +1,4 @@
-"""Package the editable game in dist/ for GitHub Pages at capitulo1/."""
+"""Package both standalone chapters for GitHub Pages."""
 from pathlib import Path
 import re
 import shutil
@@ -26,4 +26,16 @@ for asset in (ROOT / "dist" / "assets").iterdir():
         shutil.copy2(asset, chapter / "assets" / asset.name)
 shutil.copy2(ROOT / "index.html", OUTPUT / "index.html")
 (OUTPUT / ".nojekyll").touch()
-print(f"GitHub Pages: {OUTPUT} (juego en /capitulo1/)")
+
+lonja = OUTPUT / "capitulo2"
+if lonja.exists():
+    shutil.rmtree(lonja)
+shutil.copytree(ROOT / "capitulo2", lonja, ignore=shutil.ignore_patterns(".DS_Store"))
+# Keep the second chapter portable so it can also be opened offline in class.
+(lonja / "assets").mkdir()
+for page in [lonja / "index.html", lonja / "lonja.css"]:
+    source = page.read_text()
+    for asset in re.findall(r"\.\./dist/assets/([\w.-]+)", source):
+        shutil.copy2(ROOT / "dist" / "assets" / asset, lonja / "assets" / asset)
+    page.write_text(source.replace("../dist/assets/", "assets/"))
+print(f"GitHub Pages: {OUTPUT} (/capitulo1/ y /capitulo2/)")

@@ -213,3 +213,15 @@ Prompt de capítulo horizontal:
 
 Prompt de capítulo vertical:
 > Precise edit to this portrait cartoon open-book illustration. Correct right chapter heading to EXACT Spanish spelling WITH ACCENT: 'Capítulo 1:' then 'Llegada a' then 'la ciudad'. Clearly draw the acute accent over í in Capítulo. Left map labels: 'Vigo', 'Ría de Vigo', 'Casco Vello', 'Castro'. Shrink the whole open book about 12 percent centered so its outer edges lie within the middle 80 percent of the image WIDTH for mobile cropping; title must remain readable. Keep same simple dark brown outlines, flat colors, cream pages, no photorealism. Wooden tabletop fills whole portrait9:16 frame, no bars. No cap, magnifying glass or other objects.
+
+## Capítulo 2 · El misterio del puerto
+
+Fondos originales de ImageGen para las conversaciones, guardados en `capitulo2/escenarios/`. Ambos usan el mismo encuadre panorámico y una ilustración de aventura gráfica en Vigo en 1893, con línea marrón, luz cálida tras la lluvia, granito, madera y mar turquesa. Los personajes se superponen por separado y proceden del capítulo 1.
+
+- `lonja.png` representa la lonja abierta a la ría con arcos de granito, puestos de pescado y una balanza de latón junto a un libro y una pluma.
+- `muelle.png` representa una grúa de madera y hierro sobre el muelle, con un cofre de latón suspendido sobre un pesquero.
+- `sireno.png` representa la Puerta del Sol con el Sireno de perfil sobre dos columnas de granito negro.
+- `microfono.png` y `abierto.png` son primeros planos del compartimento antes y después de abrirlo. La puerta tiene bisagras a la izquierda y el libro está apoyado en la base.
+- `libro.png` muestra el libro de tapas verdes con ancla dorada y cierre de latón, aislado para indicar que Lola lo ha recogido.
+- `escamas.png` reúne las dos poses del marinero en una hoja transparente. Ambas miran hacia la izquierda para mantener legible el tatuaje «AMO A MAMÁ».
+- La versión corregida de `lonja.png` deja la mesa libre entre la balanza de platillos y el tintero. La segunda ilustración `lonja-libro.png` añade el libro abierto tras el diálogo de llegada.

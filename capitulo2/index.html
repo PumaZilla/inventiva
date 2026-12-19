@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El misterio del puerto · Investigadores Inventiva</title>
+  <link rel="icon" href="../dist/assets/emblem.svg">
+  <link rel="stylesheet" href="lonja.css">
+  <script defer src="vendor/sql-wasm-inline.js"></script>
+  <script defer src="registro.js"></script>
+  <script defer src="historia.js"></script>
+  <script defer src="lonja.js"></script>
+</head>
+<body class="story-mode">
+  <div id="story" data-place="taller" aria-label="El misterio del puerto">
+    <div class="setting">
+      <div class="story-tools">
+        <button id="previous" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button id="full" title="Pantalla completa" aria-label="Pantalla completa">
+          <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        </button>
+      </div>
+      <div id="left" class="actor" aria-hidden="true"></div>
+      <div id="right" class="actor" aria-hidden="true"></div>
+      <article id="evidence" hidden>
+        <strong id="paper-title"></strong>
+        <p id="paper-text"></p>
+        <em>César</em>
+      </article>
+    </div>
+    <div id="discovery" hidden>
+      <div class="prize">
+        <img src="escenarios/libro.png" alt="Libro misterioso de tapas verdes con un ancla dorada">
+      </div>
+    </div>
+    <div class="speech">
+      <span class="star" aria-hidden="true">✦</span>
+      <div aria-live="polite" aria-atomic="true">
+        <strong id="speaker"></strong>
+        <p id="line"></p>
+        <div id="ending" hidden>
+          <button id="review">Ver mi consulta</button>
+          <button id="again">Empezar de cero</button>
+        </div>
+      </div>
+      <button id="next" aria-label="Continuar">▶</button>
+    </div>
+  </div>
+  <main>
+    <div class="spread">
+      <section class="mission" aria-label="Consulta SQL">
+        <form id="form">
+          <div id="sql"></div>
+          <div class="controls">
+            <button type="button" id="back" aria-label="Anterior" title="Anterior">
+              <svg viewBox="0 0 42 42"><path d="M37 24Q35 13 9 18m10-10L8 18l11 8"/></svg>
+            </button>
+            <button type="submit" id="run" disabled aria-label="Ejecutar" title="Ejecutar">
+              <svg viewBox="0 0 54 54">
+                <path d="M40 9C20-4 3 12 4 28s15 24 30 20S57 16 34 6Q24 1 13 9"/>
+                <path class="play" d="M22 16l16 11-16 11z"/>
+                <path class="next" d="M15 27l24-1m-10-9 10 9-10 11"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </section>
+      <section class="ledger" aria-label="Registro de la lonja">
+        <div class="tabs">
+          <button id="all" aria-pressed="true">entradas</button>
+          <button id="result" aria-pressed="false" disabled>resultado</button>
+          <span id="mark" role="status"></span>
+        </div>
+        <div class="scroll"><table aria-label="Entradas de la lonja"><thead></thead><tbody></tbody></table></div>
+        <p id="feedback" role="status" hidden></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
